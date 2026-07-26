@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alice Kisnia Putri — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+
+/* ============================================================
+   CARA EDIT KONTEN
+   Semua teks yang tampil di web ini diambil dari objek DATA
+   di file script.js (paling bawah, cari <script src="script.js">
+   atau tag <script> di bagian bawah file ini kalau kamu gabung
+   jadi satu file).
+   Kamu TIDAK perlu sentuh CSS ini. Cukup edit isi DATA.
+   ============================================================ */
+
+:root{
+  --paper: #F1ECE0;
+  --paper-dim: #E7E0D0;
+  --ink: #2B2823;
+  --ink-soft: #6B6558;
+  --brass: #8B5A2B;
+  --brass-bright: #C08A3E;
+  --line: #C9BFA8;
+  --rule-w: 1px;
+}
+
+*{ box-sizing: border-box; }
+html{ scroll-behavior: smooth; }
+body{
+  margin:0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'IBM Plex Sans', sans-serif;
+  line-height:1.55;
+}
+
+::selection{ background: var(--brass-bright); color: var(--paper); }
+
+.wrap{
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* ---------- top ticker bar (title-block style) ---------- */
+.ticker{
+  border-bottom: var(--rule-w) solid var(--ink);
+  font-family:'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: .06em;
+  color: var(--ink-soft);
+  padding: 8px 0;
+}
+.ticker .wrap{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; }
+.ticker span b{ color: var(--ink); font-weight:500; }
+
+/* ---------- hero ---------- */
+header.hero{
+  padding: 64px 0 40px;
+  border-bottom: 2px solid var(--ink);
+  position:relative;
+}
+.eyebrow{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:12px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color: var(--brass);
+  margin:0 0 18px;
+}
+h1.name{
+  font-family:'Space Grotesk', sans-serif;
+  font-weight:700;
+  font-size: clamp(38px, 6vw, 64px);
+  line-height: 1.02;
+  margin: 0 0 14px;
+  letter-spacing: -0.01em;
+}
+.role-line{
+  font-size: clamp(16px, 2.2vw, 20px);
+  color: var(--ink-soft);
+  max-width: 640px;
+  margin: 0 0 28px;
+}
+.hero-meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap: 10px 28px;
+  font-family:'IBM Plex Mono', monospace;
+  font-size: 13px;
+  color: var(--ink);
+}
+.hero-meta a{ color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.hero-meta a:hover{ border-color: var(--brass); color: var(--brass); }
+
+/* ---------- section shell ---------- */
+section{ padding: 56px 0; border-bottom: var(--rule-w) solid var(--line); }
+section:last-of-type{ border-bottom:none; }
+
+.sec-head{
+  display:flex;
+  align-items:baseline;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.sec-num{
+  font-family:'IBM Plex Mono', monospace;
+  font-size: 13px;
+  color: var(--brass);
+  white-space:nowrap;
+}
+h2.sec-title{
+  font-family:'Space Grotesk', sans-serif;
+  font-size: 26px;
+  font-weight:600;
+  margin:0;
+  letter-spacing: -0.01em;
+}
+.sec-rule{ flex:1; height:1px; background: var(--line); }
+
+/* ---------- about ---------- */
+.about-body{ font-size:16px; max-width: 720px; color: var(--ink); }
+.about-body p + p{ margin-top: 14px; }
+
+.tags{ display:flex; flex-wrap:wrap; gap:8px; margin-top:24px; }
+.tag{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:12px;
+  padding: 5px 10px;
+  border: 1px solid var(--ink);
+  color: var(--ink);
+}
+
+/* ---------- title-block entries (experience / projects) ---------- */
+.entry{
+  border: 1.5px solid var(--ink);
+  margin-bottom: 22px;
+  background: var(--paper-dim);
+}
+.entry-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:16px;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--ink);
+  flex-wrap: wrap;
+}
+.entry-title{
+  font-family:'Space Grotesk', sans-serif;
+  font-size: 19px;
+  font-weight:600;
+  margin:0 0 4px;
+}
+.entry-org{ font-size:14px; color: var(--ink-soft); }
+.entry-date{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:12px;
+  color: var(--brass);
+  white-space: nowrap;
+  padding-top:3px;
+}
+.entry-grid{
+  display:grid;
+  grid-template-columns: 110px 1fr;
+  font-size: 14px;
+}
+.field{
+  border-top: 1px solid var(--line);
+  padding: 10px 18px;
+}
+.field-label{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:11px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color: var(--brass);
+  border-top: 1px solid var(--line);
+  padding: 10px 18px;
+  border-right: 1px solid var(--line);
+}
+.entry-grid > .field-label:first-of-type,
+.entry-grid > .field:nth-of-type(2){ border-top:none; }
+.field ul{ margin:0; padding-left:18px; }
+.field ul li + li{ margin-top:5px; }
+
+/* ---------- achievements ---------- */
+.ach-list{ display:flex; flex-direction:column; gap:0; }
+.ach{
+  display:grid;
+  grid-template-columns: 90px 1fr;
+  gap: 18px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+.ach:first-child{ border-top:none; }
+.ach-year{ font-family:'IBM Plex Mono', monospace; font-size:13px; color: var(--brass); }
+.ach-title{ font-weight:600; margin:0 0 4px; }
+.ach-desc{ color: var(--ink-soft); font-size:14px; margin:0; }
+
+/* ---------- skills ---------- */
+.skill-grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+  gap: 24px;
+}
+.skill-cat-label{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:11px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color: var(--brass);
+  margin:0 0 10px;
+}
+.skill-items{ font-size:14px; color: var(--ink); margin:0; padding:0; list-style:none; }
+.skill-items li{ padding: 4px 0; border-top: 1px solid var(--line); }
+.skill-items li:first-child{ border-top:none; }
+
+/* ---------- contact / footer ---------- */
+footer{ padding: 56px 0 60px; }
+.contact-box{
+  border: 2px solid var(--ink);
+  padding: 32px;
+  text-align:center;
+}
+.contact-box h2{
+  font-family:'Space Grotesk', sans-serif;
+  font-size: 28px;
+  margin: 0 0 10px;
+}
+.contact-box p{ color: var(--ink-soft); margin: 0 0 22px; }
+.contact-links{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap: 14px 26px;
+  font-family:'IBM Plex Mono', monospace;
+  font-size: 14px;
+}
+.contact-links a{
+  color: var(--ink);
+  text-decoration:none;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom:2px;
+}
+.contact-links a:hover{ color: var(--brass); border-color: var(--brass); }
+
+.foot-note{
+  text-align:center;
+  font-family:'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-soft);
+  margin-top: 30px;
+}
+
+@media (max-width: 640px){
+  .entry-grid{ grid-template-columns: 1fr; }
+  .field-label{ border-right:none; }
+  .ach{ grid-template-columns: 1fr; gap:4px; }
+}
+
+</style>
+</head>
+<body>
+
+<div class="ticker">
+  <div class="wrap">
+    <span>DOC <b>PORTFOLIO-001</b></span>
+    <span>SCALE <b>N.T.S.</b></span>
+    <span>REV <b id="rev-date">—</b></span>
+    <span>DRAWN BY <b>A. K. PUTRI</b></span>
+  </div>
+</div>
+
+<header class="hero wrap">
+  <p class="eyebrow" id="hero-eyebrow">—</p>
+  <h1 class="name" id="hero-name">—</h1>
+  <p class="role-line" id="hero-tagline">—</p>
+  <div class="hero-meta" id="hero-meta"></div>
+</header>
+
+<main class="wrap">
+
+  <section id="about">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <h2 class="sec-title">About</h2>
+      <div class="sec-rule"></div>
+    </div>
+    <div class="about-body" id="about-body"></div>
+    <div class="tags" id="about-tags"></div>
+  </section>
+
+  <section id="experience">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <h2 class="sec-title">Experience</h2>
+      <div class="sec-rule"></div>
+    </div>
+    <div id="experience-list"></div>
+  </section>
+
+  <section id="projects">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <h2 class="sec-title">Research &amp; Projects</h2>
+      <div class="sec-rule"></div>
+    </div>
+    <div id="projects-list"></div>
+  </section>
+
+  <section id="achievements">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <h2 class="sec-title">Achievements</h2>
+      <div class="sec-rule"></div>
+    </div>
+    <div class="ach-list" id="achievements-list"></div>
+  </section>
+
+  <section id="skills">
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <h2 class="sec-title">Tools &amp; Skills</h2>
+      <div class="sec-rule"></div>
+    </div>
+    <div class="skill-grid" id="skills-grid"></div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <div class="contact-box">
+    <h2 id="contact-title">—</h2>
+    <p id="contact-sub">—</p>
+    <div class="contact-links" id="contact-links"></div>
+  </div>
+  <p class="foot-note" id="foot-note">—</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
